@@ -34,8 +34,33 @@ struct TrackedUnrealImportModal final : GameEngine::UnrealImportModal
 
 std::filesystem::path StagedConverterDllPath()
 {
-    return GameEngine::Platform::GetExecutablePath().parent_path() / "Packages" /
-           "unreal-import" / "Tools" / "UnrealConverter.dll";
+    std::error_code ec;
+    const std::filesystem::path packageRoot =
+        std::filesystem::path(__FILE__).parent_path().parent_path();
+    const std::filesystem::path packageLocal =
+        packageRoot / "Tools" / "UnrealConverter.dll";
+    if (std::filesystem::exists(packageLocal, ec))
+        return packageLocal;
+
+    const std::filesystem::path packageBuildOutput =
+        packageRoot / "Tools" / "UnrealConverter" / "bin" / "Release" / "net10.0" /
+        "UnrealConverter.dll";
+    if (std::filesystem::exists(packageBuildOutput, ec))
+        return packageBuildOutput;
+
+    const std::filesystem::path projectLocal =
+        GameEngine::Editor::GetCurrentEditorProjectPaths().projectRoot / "Packages" /
+        "unreal-import" / "Tools" / "UnrealConverter.dll";
+    if (std::filesystem::exists(projectLocal, ec))
+        return projectLocal;
+
+    const std::filesystem::path exeStaged =
+        GameEngine::Platform::GetExecutablePath().parent_path() / "Packages" /
+        "unreal-import" / "Tools" / "UnrealConverter.dll";
+    if (std::filesystem::exists(exeStaged, ec))
+        return exeStaged;
+
+    return packageLocal;
 }
 
 bool IsUnrealAssetExtension(const std::filesystem::path& file)

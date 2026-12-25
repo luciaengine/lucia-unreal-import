@@ -497,8 +497,8 @@ void UnrealImportModal::Show(const std::filesystem::path& sourcePath) {
     const bool converterReady = !m_ConverterDll.empty() && std::filesystem::exists(m_ConverterDll);
     if (!converterReady && m_ConfigWarningLabel) {
         m_ConfigWarningLabel->SetText(
-            "Converter assembly is missing from Packages/unreal-import/Tools/UnrealConverter.dll. "
-            "Build Tools/UnrealConverter or rebuild the Editor to stage it.");
+            "Converter assembly is missing from Tools/UnrealConverter.dll inside the unreal-import package. "
+            "Run: dotnet build Tools/UnrealConverter/UnrealConverter.csproj -c Release -o Tools");
         m_ConfigWarningLabel->Style().Set(Style::Display, DisplayMode::Block);
     }
 
@@ -689,7 +689,8 @@ void UnrealImportModal::OnImport() {
     if (m_Busy.load()) return;
     if (m_ConverterDll.empty() || !std::filesystem::exists(m_ConverterDll)) {
         if (m_ConfigWarningLabel) {
-            m_ConfigWarningLabel->SetText("UnrealConverter.dll is missing from Packages/unreal-import/Tools/.");
+            m_ConfigWarningLabel->SetText(
+                "UnrealConverter.dll is missing. Run: dotnet build Tools/UnrealConverter/UnrealConverter.csproj -c Release -o Tools");
             m_ConfigWarningLabel->Style().Set(Style::Display, DisplayMode::Block);
         }
         return;

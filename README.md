@@ -7,7 +7,7 @@ Independent external package for importing `.uasset`/`.umap` projects and suppor
 Open **Package Manager** in Lucia Editor and add this Git URL:
 
 ```text
-git+https://github.com/luciaengine/lucia-unreal-import.git#v1.0.0
+git+https://github.com/luciaengine/lucia-unreal-import.git#v1.0.1
 ```
 
 Or pin `main`:
@@ -21,7 +21,7 @@ git+https://github.com/luciaengine/lucia-unreal-import.git#main
 The companion `.NET 10` converter source lives under `Tools/UnrealConverter/`:
 
 ```bash
-dotnet publish Tools/UnrealConverter/UnrealConverter.csproj -c Release -o Tools
+dotnet build Tools/UnrealConverter/UnrealConverter.csproj -c Release -o Tools
 ```
 
 ## Notice
